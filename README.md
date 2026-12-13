@@ -9,8 +9,7 @@ This is a snapshot of a personal tool I run daily on Windows, not a product. It 
 (`F:/development/...`) and helper tools that are not in this repository. To try the page without any of that, clone
 agent-control-panel and run its demo. `accounts.json` holds invented accounts.
 
-Built by Adam Matthews, solo, with AI coding agents. Licence: [MIT](LICENSE); `claude-plugins/obsidian-notes` is by
-Mark Rogers, under its own MIT licence.
+Licence: [MIT](LICENSE); `claude-plugins/obsidian-notes` is by Mark Rogers, under its own MIT licence.
 
 ## Running it
 

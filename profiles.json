@@ -1,0 +1,99 @@
+{
+  "_about": "Launch profiles for the hub's Start agent (TASK-655). Adding a profile = one entry here, no code change. Fields: id, label, extends (another profile's id: start from its fields), tools (the built-in tools, --tools), skills (false = --disable-slash-commands), mcp (MCP config files, --mcp-config; --strict-mcp-config always, so no other server loads), plugin_dirs (plugins for this session only, --plugin-dir), settings (extra settings JSON, --settings; never written to the account folder), env (extra environment), args (extra claude arguments). Relative paths are from this file's folder.",
+  "default": "lean",
+  "profiles": [
+    {
+      "id": "lean",
+      "label": "Lean (no MCP, trimmed tools)",
+      "about": "Exactly shortcuts\\_claude-lean.cmd: pwsh 7, these tools, --strict-mcp-config, PSModulePath emptied.",
+      "tools": [
+        "Bash",
+        "PowerShell",
+        "Read",
+        "Edit",
+        "Write",
+        "Grep",
+        "Glob",
+        "Agent",
+        "Skill"
+      ],
+      "skills": true,
+      "mcp": [],
+      "plugin_dirs": [],
+      "settings": {},
+      "env": {},
+      "args": []
+    },
+    {
+      "id": "obsidian",
+      "label": "Obsidian notes",
+      "about": "Lean + the obsidian-notes plugin (a skill, no MCP server: none is configured for Obsidian on this PC). The plugin is the hub's own copy (claude-plugins/obsidian-notes, v0.2.1, MIT), for this session only: nothing is read from the everyday ~/.claude.",
+      "extends": "lean",
+      "plugin_dirs": [
+        "claude-plugins/obsidian-notes"
+      ]
+    },
+    {
+      "id": "blender-mcp",
+      "label": "Blender MCP",
+      "about": "Lean + the blender MCP server (the user-scope server of the main account, copied into mcp/blender.json).",
+      "extends": "lean",
+      "mcp": [
+        "mcp/blender.json"
+      ]
+    },
+    {
+      "id": "worker",
+      "label": "Worker (Sonnet, medium)",
+      "about": "Lean on sonnet / medium effort: mechanical work, tests, watching a run. The default of start.py (an agent started by an agent). Owner 4 Dec 2026: conserve tokens.",
+      "extends": "lean",
+      "args": [
+        "--model",
+        "sonnet",
+        "--effort",
+        "medium"
+      ]
+    },
+    {
+      "id": "deep",
+      "label": "Deep (Opus, high)",
+      "about": "Lean on opus / high effort: a new mechanism, shared code, behaviour judged against the original (fallout docs/RECIPES.md 'Queue labels').",
+      "extends": "lean",
+      "args": [
+        "--model",
+        "opus",
+        "--effort",
+        "high"
+      ]
+    },
+    {
+      "id": "worker-long",
+      "label": "Worker, long job (Sonnet, medium, compacts itself at 150k)",
+      "about": "Worker for a job that reads big docs or runs long (rules/process card, multi-part tools job). The window is 1M on these accounts already; AGENT_CONTEXT=long moves the context meter's hand-off from 130k/150k to 550k/600k. Costs more per turn (every turn re-sends the whole context). The relay passes the profile on. Owner 5 Dec 2026. Owner 6 Dec 2026: these also compact themselves at 150k (CLAUDE_CODE_AUTO_COMPACT_WINDOW), an experiment, so the 550k hand-off is normally never reached; the card Next: notes carry the state.",
+      "extends": "worker",
+      "env": {
+        "AGENT_CONTEXT": "long",
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "150000"
+      }
+    },
+    {
+      "id": "orchestrator",
+      "label": "Orchestrator (lean, compacts itself at 100k)",
+      "about": "The standing orchestrator chat (tools/orchestrator.py start). Lean, plus CLAUDE_CODE_AUTO_COMPACT_WINDOW=100000 (the smallest window Claude Code accepts): the chat compacts itself near 100k instead of needing /clear; its state lives in out/orchestrator/HANDOFF.md and the card Next: notes. Owner 6 Dec 2026. Model and effort come from orchestrator.py (-Model/-Effort).",
+      "extends": "lean",
+      "env": {
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "100000"
+      }
+    },
+    {
+      "id": "deep-long",
+      "label": "Deep, long job (Opus, high, compacts itself at 150k)",
+      "about": "Deep for a long job; AGENT_CONTEXT=long and compaction at 150k as in worker-long.",
+      "extends": "deep",
+      "env": {
+        "AGENT_CONTEXT": "long",
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "150000"
+      }
+    }
+  ]
+}

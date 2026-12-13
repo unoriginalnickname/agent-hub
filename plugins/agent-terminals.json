@@ -1,0 +1,28 @@
+{
+  "name": "Agent terminals",
+  "page": "http://127.0.0.1:{port}/?t={token}",
+  "state": "F:/development/fallout/out/agent-term/server.json",
+  "alive": "http://127.0.0.1:{port}/api/ping",
+  "alive_match": {
+    "app": "agent_term"
+  },
+  "start": "py -3 F:/development/tools/agent_term.py show",
+  "order": 1,
+  "place": "agents",
+  "uses": [
+    "accounts",
+    "shown",
+    "tablist",
+    "select",
+    "close",
+    "view",
+    "add",
+    "rename",
+    "parent"
+  ],
+  "gives": [
+    "open",
+    "sheet",
+    "tabs"
+  ]
+}

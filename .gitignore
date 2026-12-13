@@ -1,0 +1,11 @@
+app/node_modules/
+app/dist/
+__pycache__/
+launch.log
+launch-runs/
+held.json
+held.tmp
+.in_use/
+handoffs/
+cache/
+app/coverage/

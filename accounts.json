@@ -1,0 +1,39 @@
+{
+  "_about": "The account slots. Each slot is its own Claude config folder, logged in once. The everyday ~/.claude is in no slot. Replace these invented entries with your own. plan_ends: the date the plan runs out (YYYY-MM-DD). tag and colour: how the hub marks the account.",
+  "_also_read": "Folders in no slot whose usage counts for the slot with the same login (usage belongs to the login). Login checks stay on the slot folder only.",
+  "also_read": [
+    "C:/Users/me/.claude"
+  ],
+  "slots": [
+    {
+      "id": "account1",
+      "label": "Account 1",
+      "tag": "A1",
+      "colour": "#a885f5",
+      "folder": "C:/Users/me/.claude-account1",
+      "email": "account1@example.com",
+      "plan_ends": "2030-01-01",
+      "driver_flag": "-Account 1"
+    },
+    {
+      "id": "account2",
+      "label": "Account 2",
+      "tag": "A2",
+      "colour": "#2ad6b9",
+      "folder": "C:/Users/me/.claude-account2",
+      "email": "account2@example.com",
+      "plan_ends": "2030-01-01",
+      "driver_flag": "-Account 2"
+    },
+    {
+      "id": "account3",
+      "label": "Account 3",
+      "tag": "A3",
+      "colour": "#f772cc",
+      "folder": "C:/Users/me/.claude-account3",
+      "email": "account3@example.com",
+      "plan_ends": "2030-01-01",
+      "driver_flag": "-Account 3"
+    }
+  ]
+}

@@ -113,7 +113,7 @@ check('a hub started from inside a Claude session passes none of its session mar
 d = launch.build({}, st, fake_profiles, run_dir=run)
 check('defaults: lean, F:/development, the best clean slot',
       d['profile'] == 'lean' and Path(d['folder']) == Path('F:/development') and d['account'] == 'account2', d)
-# owner 4 Dec 2026 "conserve tokens": worker / deep profiles, and a request's model / effort replace the profile's
+# to save tokens: worker / deep profiles, and a request's model / effort replace the profile's
 check('profiles.json: worker = lean on sonnet / medium, deep = lean on opus / high',
       launch.claude_args(by['worker'], HUB)[-4:] == ['--model', 'sonnet', '--effort', 'medium']
       and launch.claude_args(by['deep'], HUB)[-4:] == ['--model', 'opus', '--effort', 'high']
@@ -157,7 +157,7 @@ for bad, why in (('{"profiles": [{"id": "a", "extends": "b"}]}', 'extends names 
     except launch.LaunchError:
         check(f'broken profiles.json refused: {why}', True)
 
-# ------------------------------------------------- the trust question (owner 4 Dec 2026: "prevent that from happening ever again")
+# ------------------------------------------------- the trust question (regression guard)
 acct = tmp / 'trust-acct'
 acct.mkdir(exist_ok=True)
 (acct / '.claude.json').write_text(json.dumps({'projects': {}, 'other': 1}), encoding='utf-8')
@@ -248,8 +248,8 @@ check('POST /api/launch: the terminal app not answering is a 502, said in launch
 hub.shutdown()
 
 # The real agent_term_open, with a stand-in agent_term.py: a hub server that inherited AGENT_TERM_TAB (restarted from
-# inside an agent tab) must still open a Start button agent at the top level (owner 4 Dec 2026: "spawns something as
-# if it is a subagent of something else").
+# inside an agent tab) must still open a Start button agent at the top level (it once appeared
+# as a subagent of another one).
 import importlib.util  # noqa: E402
 import os  # noqa: E402
 spec = importlib.util.spec_from_file_location('launch_real', HUB / 'launch.py')

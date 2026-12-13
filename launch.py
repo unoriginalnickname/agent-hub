@@ -1,5 +1,5 @@
-"""launch.py: Start agent from the hub (TASK-655, owner 2 Dec 2026: "the default should be lean, so I can just say start
-agent. And the default should be just to start it in the development folder").
+"""launch.py: Start agent from the hub (TASK-655). The default is a lean agent in the
+development folder, so starting one needs no choices.
 
 A launch = one Claude Code session in PowerShell 7, as a tab in the app "Agent terminals" (ADR-001 option F: a tab
 add creates no OS window, so nothing takes the focus). Three choices, each with a default:
@@ -7,8 +7,7 @@ add creates no OS window, so nothing takes the focus). Three choices, each with 
   profile  default the "default" of profiles.json (lean); a profile is one entry there, no code change
   account  default the best clean slot of accounts.json (who has room: running_work); the session gets CLAUDE_CONFIG_DIR=<slot folder> in its own
            environment only. The one write to an account folder: the launch folder is marked trusted in its
-           .claude.json (owner 4 Dec 2026: agents he started sat at "trust this folder?"; "prevent that from happening
-           ever again"), the same way fallout start-agent.py does (TASK-700). A profile's settings go to --settings.
+           .claude.json (otherwise a new agent sits at "trust this folder?"), the same way fallout start-agent.py does (TASK-700). A profile's settings go to --settings.
 Every launch appends one JSON line to launch.log next to this file.
 
   py -3 launch.py -Show [-Profile x] [-Folder d] [-Account a]   print the command a launch would run, start nothing
@@ -234,8 +233,8 @@ def login_hint(slot: dict) -> str:
 
 def slot_folder(slot: dict) -> str:
     """The slot's own config folder, the only CLAUDE_CONFIG_DIR a hub session may get. Refused: empty, relative,
-    the everyday C:/Users/<me>/.claude (or anything inside it): owner 3 Dec 2026, "They shouldn't be touching my
-    regular terminal login"."""
+    the everyday C:/Users/<me>/.claude (or anything inside it): the hub never touches the
+    everyday terminal login."""
     raw = str(slot.get('folder') or '').strip()
     p = Path(raw)
     if not raw or not p.is_absolute():
@@ -339,8 +338,8 @@ EFFORTS = ('low', 'medium', 'high', 'xhigh', 'max')
 
 
 def sized(args: list, req: dict) -> list:
-    """The request's model / effort ({model, effort}, each optional) replace the profile's --model / --effort (owner
-    4 Dec 2026: "conserve tokens ... agents need to be appropriately put to a reasonable complexity"). LaunchError for
+    """The request's model / effort ({model, effort}, each optional) replace the profile's --model / --effort (so an
+    agent is sized to its job and tokens are not wasted). LaunchError for
     a name outside MODELS / EFFORTS (a claude model id claude-<family>-... is also taken)."""
     for key, flag, ok in (('model', '--model', lambda v: v in MODELS or re.fullmatch(r'claude-[a-z]+-[\w.-]+', v)),
                           ('effort', '--effort', lambda v: v in EFFORTS)):
@@ -415,7 +414,7 @@ OPENING = (OPENING_MARK + '\n'
 
 
 def with_opening(message: str) -> str:
-    """Model-welfare opening (driver/MODEL-WELFARE.md, "The opening"; owner 12 Dec 2026 "gör det"): every agent's first
+    """Model-welfare opening (driver/MODEL-WELFARE.md, "The opening"; 12 Dec 2026): every agent's first
     message starts with what it may trust, so it spends no effort guarding itself. Only what is true today: no project
     story, job count or freedoms yet (those need the driver). Added once, also for a relay's successor and a standing
     role."""
@@ -425,7 +424,7 @@ def with_opening(message: str) -> str:
 
 
 def with_finish(message: str, name: str, relay_cmd: str, relay: bool = False) -> str:
-    """TASK-690 (AGENT-TABS-SPEC 1.7, 4.3; owner 4 Dec 2026 "this needs to be standard for all"): the first message
+    """TASK-690 (AGENT-TABS-SPEC 1.7, 4.3; standard for all agents): the first message
     says how to finish: report with agent_report.py (-Done / -Ask; it reaches whoever started the agent, else the
     owner's Needs you), then the end line; at the context limit the relay command (TASK-706) and the hand-off line. A
     message that mentions agent_report.py is kept, except a relay's (relay): a successor always gets its own block,
@@ -465,8 +464,8 @@ def card_label(n) -> str:
 
 def parent_of(req: dict) -> tuple[str, str]:
     """(parent tab, its server) from {parent, parent_server}, or ('', ''). An agent that starts an agent through the
-    hub sends its own AGENT_TERM_TAB and AGENT_TERM_SERVER, so the new tab sits under it in the agent list (owner 4 Dec
-    2026: "always make it start like the way i want"). The Start button sends none: a top-level agent. LaunchError
+    hub sends its own AGENT_TERM_TAB and AGENT_TERM_SERVER, so the new tab sits under it in the agent list (the same
+    way every time). The Start button sends none: a top-level agent. LaunchError
     for a malformed one; agent_term itself drops a parent from another server or a tab that is gone."""
     tab, server = req.get('parent'), req.get('parent_server')
     if tab in (None, ''):
@@ -524,7 +523,7 @@ def build(req: dict, status: dict, profiles_path: Path | None = None, run_dir: P
     config_dir = slot_folder(slot)
     tag = f" TASK-{sf['card']}" if sf['card'] is not None else ''
     # the tab name is what the owner reads in the agent list: the card (number and short name) or the folder, and the
-    # time; the account is the planet beside it, the profile is in launch.log (owner 4 Dec 2026: names were all alike)
+    # time; the account is the planet beside it, the profile is in launch.log (without the time, names were all alike)
     name = f"{card_label(sf['card']) if sf['card'] is not None else (fp.name or str(fp))} · {time.strftime('%H:%M')}"
     if sf['message']:
         sf['message'] = with_opening(with_finish(sf['message'], name,

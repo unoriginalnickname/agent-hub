@@ -1,6 +1,6 @@
 """start.py marks the start folder trusted on every account BEFORE it asks the hub, so a new tab never sits at
-"trust this folder?" even when the running hub server is old code that never marks it (owner 4 Dec 2026, Ember:
-"the 1000th time ... PERMANENT FIX AND CREATE TESTS FOR IT NOW"). The hub here is a fake that, like the old server,
+"trust this folder?" even when the running hub server is old code that never marks it (a recurring
+problem, fixed here for good and covered by this test). The hub here is a fake that, like the old server,
 marks nothing: it only records whether the folder was already trusted when the launch request came in.
   py -3 F:/development/hub/tests/test_start_trust.py
 """
@@ -103,7 +103,7 @@ check('main: the hub was asked and answered', rc == 0 and seen.get('body', {}).g
 check('main: every account already trusted the folder when the hub got the launch',
       seen.get('trusted_at_launch') == [True, True, True], seen.get('trusted_at_launch'))
 
-# --- trying to break it (owner: "TRY TO BREAK IT")
+# --- trying to break it
 def acct(path: Path) -> Path:
     path.mkdir(parents=True, exist_ok=True)
     (path / '.claude.json').write_text(json.dumps({'projects': {}}), encoding='utf-8')

@@ -9,7 +9,7 @@ sub-agent row (the hook's POST /api/subagent); the hub runs in-process with a pl
   - each child has an orbit line to its parent; the running sub-agent pulses, a done one is dim
   - clicking a hub row opens that tab in the terminal (the page's open tab changes, and the hub row is lit)
   - a tab on the everyday login (started outside the hub, CLAUDE_CONFIG_DIR empty) has the planet and tag of the slot
-    with the same login, in the hub list and in the terminal's own tab (owner 5 Dec 2026 "they don't have their icon")
+    with the same login, in the hub list and in the terminal's own tab (the icon was missing there once)
   - clicking the sub-agent shows its transcript in the terminal; closing an ended tab from the hub removes it
 The agent_term used is AGENT_TERM_TOOLS (default F:/development/tools). The owner's own servers are never touched.
   py -3 tests/test_agent_tree.py
@@ -132,7 +132,7 @@ try:
         check('each step deeper starts further right', x0.get(P, 0) < x0.get(C, 0) < x0.get(G, 0), x0)
         pl = {x.get_attribute('data-id'): x.query_selector('canvas.pl') for x in rows}
         check('a top agent row has a live planet canvas', bool(pl.get(P)), {k: bool(v) for k, v in pl.items()})
-        # owner 4 Dec 2026 "subagents arent spawning with [the moon type]": an agent started by another agent is a moon
+        # an agent started by another agent is a moon
         # (account colour, a little bigger than a built-in sub-agent's moon), not a planet; it pulses while it runs
         tm = {k: page.query_selector(f'.at-row[data-id="{k}"] .at-sys > .moon.tabmoon') for k in (C, G, D)}
         check('an agent started by another agent is a moon, not a planet', all(tm.values()) and not any(pl.get(k) for k in (C, G, D)),

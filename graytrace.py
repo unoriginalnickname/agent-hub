@@ -1,5 +1,5 @@
-"""graytrace.py: the gray-hub trace (TASK-718, owner 6 Dec 2026: "the whole hub page turns gray ... only a reload brings it
-back"). One timeline, written without the owner doing anything:
+"""graytrace.py: the gray-hub trace (TASK-718): the whole hub page could turn gray until
+a reload. One timeline, written without the user doing anything:
   page    what the hub page last said about itself (app/src/features/trace/trace.ts posts it to POST /api/trace): a beat every 15 s
           (visibility, focus, frames drawn in half a second, size, heap, long tasks, which overlay is open, what is at
           the middle of the window, the WebGL state) and at once on a lifecycle change, a lost WebGL context or an error;
@@ -165,7 +165,7 @@ def _limit(p: dict) -> float:
 
 
 def silent_check(now: float | None = None) -> list[str]:
-    """The gray found without anyone reporting it (orchestrator 6 Dec 2026: the owner is never asked): a page that went
+    """The gray found without anyone reporting it (nobody has to be asked): a page that went
     quiet without saying goodbye (no pagehide/freeze) is dead or hung, and the screen shows no hub from about the
     time it was last heard. One GRAY? line per page, written by the watch loop (so at most EVERY_S late); the time
     in it is the page's last word, i.e. when the gray began."""

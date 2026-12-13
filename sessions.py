@@ -1,5 +1,4 @@
-"""sessions.py: agents started from a card, who is on which card, and handoffs (hub redesign, owner 3 Dec 2026: ideas 2, 4
-and 5 of "make us both effective").
+"""sessions.py: agents started from a card, who is on which card, and handoffs (hub redesign).
 
   Work on this / Review with an agent   POST /api/launch {card, kind: work|review, message?, ...}: the first message is
                                         drafted here (GET /api/launch?card=N&kind=work shows it; the owner may edit it)

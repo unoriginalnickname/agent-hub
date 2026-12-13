@@ -1,4 +1,4 @@
-"""A STANDING role (the orchestrator; owner 5 Dec 2026: "have an orchestrator continue working ... picking up tasks")
+"""A STANDING role (the orchestrator, which keeps working and picking up tasks)
 never finishes: its first message carries its own ending rules under the STANDING marker and no -Done. The hub's
 standard finish block (TASK-690: "when you are done, run agent_report.py -Done") must never be added to it, also not
 on a relay, or the successor reports -Done and the terminal app closes its tab: no orchestrator runs any more (5 Dec).

@@ -1,4 +1,4 @@
-"""server.py: the main hub (TASK-653, owner 2 Dec 2026: "a main hub ... where the accounts can't be changed").
+"""server.py: the main hub (TASK-653): one main page from which the accounts cannot be changed.
 
   py -3 F:/development/hub/server.py            serve the hub on http://127.0.0.1:8765 and open it in the browser
   py -3 F:/development/hub/server.py -NoOpen    serve only
@@ -271,7 +271,7 @@ def refresh_usage(registry: Path | None = None) -> dict:
 
 
 # --- TASK-653 owner items 1-4 + the burn next step (owner 2 Dec 2026) ---------------------------------------------
-# Owner fact (seen twice): renewing a plan does NOT reset the 5-hour or week timers; a renewed dry account still waits
+# Observed twice: renewing a plan does NOT reset the 5-hour or week timers; a renewed dry account still waits
 # for its old reset. So a fresh start = a clean account (timers full or reset), never a renewed dry one.
 EMPTY_LEFT = 1            # a window with less than this % left is empty
 SPENT_LEFT = 5            # under this % usable an account is spent: never recommended (owner 3 Dec: 1% left is spent)
@@ -402,7 +402,7 @@ def plan_advice(slots: list, now: datetime) -> dict:
 
 
 def burn_next(s: dict, pick):
-    """The burn flag's next step (owner: "burn, then switch to a clean account"), plain about how urgent it is."""
+    """The burn flag's next step (burn, then switch to a clean account), plain about how urgent it is."""
     if not s['burn']:
         return None
     pd = s['plan_days_left']
@@ -905,8 +905,8 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_json(500, {'error': str(e)})
 
     def from_tab(self) -> dict:
-        """{parent, parent_server} when the process asking runs inside an agent terminal tab, else {}. Owner 5 Dec 2026
-        "parent-child relationship should be a programmatic thing": what the request names does not count then. The
+        """{parent, parent_server} when the process asking runs inside an agent terminal tab, else {}. The parent-child
+        relationship is decided by the program: what the request names does not count then. The
         terminal server finds the tab (GET /api/caller). A browser sends Origin: the owner's click is never a tab's."""
         if self.headers.get('Origin'):
             return {}

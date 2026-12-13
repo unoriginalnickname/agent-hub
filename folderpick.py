@@ -1,5 +1,5 @@
-"""The Windows folder picker behind the Folder box's Browse button (owner 4 Dec 2026: "click the folder thing, get a
-folder selector dialogue so i can select a folder and not have to type it").
+"""The Windows folder picker behind the Folder box's Browse button so a folder
+can be picked instead of typed.
 
 POST /api/pick-folder {start?} opens the system's own folder dialog on the owner's desktop (pwsh 7, so the modern
 Explorer-style one), on top of every window, starting in `start` when that is an existing folder. It answers

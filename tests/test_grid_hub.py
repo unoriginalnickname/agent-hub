@@ -135,7 +135,7 @@ try:
         check('a name typed in the hub list is kept by the terminal server', wait(lambda: tab(third)['label'] == 'Docs review'), tab(third))
         check('and the hub row shows it', wait(lambda: (page.text_content(f'.at-row[data-id="{third}"] .at-name') or '') == 'Docs review'))
 
-        # owner 4 Dec 2026 "no way to move tabs around": drag a hub row up or down the list among its siblings
+        # moving tabs around: drag a hub row up or down the list among its siblings
         page.evaluate("localStorage.removeItem('hub-agent-order')")
         rows = lambda: page.evaluate("[...document.querySelectorAll('.atree .at-row.tab')].map(e => e.dataset.id)")  # noqa: E731
         start = rows()

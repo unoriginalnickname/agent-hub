@@ -1,5 +1,5 @@
-"""TASK-706 part 2, hub side (AGENT-TABS-SPEC 1.9, 2.7; owner 4 Dec 2026: "if nested agents were the reason, make sure
-no amount of nested agents will cause the issue"): an agent at its context limit starts the agent that takes its place
+"""TASK-706 part 2, hub side (AGENT-TABS-SPEC 1.9, 2.7; no depth of nested agents may
+break this): an agent at its context limit starts the agent that takes its place
 with `start.py -Relay`, at any depth, for a chain of any length.
 A PRIVATE terminal server (own folder, own port; never the owner's) from AGENT_TERM_TOOLS (default
 F:/development/tools). The hub is a fake HTTP server that runs the real launch.launch, but opens a fake claude tab; the

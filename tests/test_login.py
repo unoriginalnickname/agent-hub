@@ -1,6 +1,5 @@
-"""Tests for the account guard and Log in (TASK-655 b2, owner 3 Dec 2026: "we always get the wrong account logged in
-there. They need to be separate from the main ... make sure that the hub has the methodology to load the right account
-there ... They shouldn't be touching my regular terminal login").
+"""Tests for the account guard and Log in (TASK-655 b2): each slot loads its own account,
+separate from the everyday terminal login, which the hub never touches.
   1. a launch refuses a slot whose login is not ok (WRONG LOGIN, not logged in, ...), also when picked by hand;
   2. Log in: POST /api/login opens a tab with CLAUDE_CONFIG_DIR=<slot folder>, titled with the registry email;
   3. guard: every launch and log-in env, for every slot (the real accounts.json and fake ones), has CLAUDE_CONFIG_DIR =

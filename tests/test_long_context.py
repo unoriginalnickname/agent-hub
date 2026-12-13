@@ -1,5 +1,5 @@
-"""Long-context agents (owner 5 Dec 2026: "if the job requires a higher context window, we can allow it instead of it
-just handing off all the time"). The window on these accounts is already 1M for plain sonnet / opus (checked with
+"""Long-context agents (a job that needs a larger context window gets one
+instead of handing off all the time). The window on these accounts is already 1M for plain sonnet / opus (checked with
 claude -p "/context" on account1-3); the early hand-offs came from the context meter's 150k / 200k lines. So a long job
 starts on the worker-long / deep-long profile: the same model and effort, plus env AGENT_CONTEXT=long, which the meter
 (fallout tools\\context-meter.py) reads to move its hand-off to 550k / 600k. The relay passes the profile on.

@@ -1,6 +1,6 @@
 """Start an agent through the hub from inside an agent terminal tab: the new tab opens UNDER the tab that ran this
 (its AGENT_TERM_TAB / AGENT_TERM_SERVER go along as the parent), with the orbit line in the hub's agent list.
-Owner 4 Dec 2026: "always make it start like the way i want" -- agents start agents with this, never a bare POST.
+So that every start works the same way, agents start agents with this, never a bare POST.
 
   py -3 F:/development/hub/start.py [-Folder F:/development] [-Profile worker] [-Account account2]
                                     [-Model sonnet|opus|haiku] [-Effort low|medium|high]
@@ -14,7 +14,7 @@ limits do not apply, however long the chain gets; a tab gets one successor. The 
 the agent its own -Relay command (launch.with_finish).
 
 Every option is optional: the hub picks the recommended account, F:/development (the Fallout project with a card).
-Size the agent to its job (owner 4 Dec 2026: "conserve tokens"; rubric: fallout docs/RECIPES.md "Queue labels"): with
+Size the agent to its job (to save tokens; rubric: fallout docs/RECIPES.md "Queue labels"): with
 neither -Profile nor -Model it starts as the worker profile (sonnet, medium); -Profile deep = opus, high; -Model /
 -Effort replace the profile's. A job that reads big docs or runs long: -Profile worker-long / deep-long (same model,
 the context meter hands off at 550k instead of 130k-200k; owner 5 Dec 2026), passed on by -Relay. Run outside a terminal tab it starts a top-level agent and says so. Prints the hub's
@@ -113,8 +113,7 @@ def account_dirs(home=None, registry=None) -> list[Path]:
 
 def trust_everywhere(folder, card, home=None, registry=None) -> list[str]:
     """Mark the start folder trusted on every account BEFORE the hub is asked, so the new tab never sits at "trust this
-    folder?" even when the running hub server is older than launch.trust_folder (hub 2b8b3a7; owner 4 Dec 2026, Ember
-    tab 2: "the 1000th time ... FIX IT NOW"). The hub picks the account later, so all are marked; trusting a folder of
+    folder?" even when the running hub server is older than launch.trust_folder (hub 2b8b3a7). The hub picks the account later, so all are marked; trusting a folder of
     ours on an account of ours is harmless. Returns the lines worth printing (anything but marked/already)."""
     import importlib.util
     try:
